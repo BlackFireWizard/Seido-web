@@ -8,111 +8,69 @@
     <title>Robin Seido – Webseiten &amp; professionelle E-Mail-Adressen</title>
     <meta name="description" content="Ihre eigene Webseite und professionelle E-Mail-Adresse – einfach erklärt und komplett für Sie eingerichtet von Robin Seido. Ohne Technik-Kenntnisse.">
 
-    <!-- Einzige Schriftart: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Sicherheit: strenge CSP (alles nur von der eigenen Domain, keine Drittanbieter) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#FAF7F2',
-                        sand: '#F2ECE1',
-                        warmborder: '#E5DEC9',
-                        ink: '#24201C',
-                        muted: '#5E5750',
-                        sage: '#3D6B52',
-                        sagehover: '#315742',
-                        sagesoft: '#E9F0EC',
-                    }
-                }
-            }
+    <!-- SEO -->
+    <link rel="canonical" href="https://seidoweb.de/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="Robin Seido">
+    <meta property="og:title" content="Robin Seido – Webseiten &amp; professionelle E-Mail-Adressen">
+    <meta property="og:description" content="Ihre eigene Webseite und professionelle E-Mail-Adresse – einfach erklärt und komplett für Sie eingerichtet von Robin Seido. Ohne Technik-Kenntnisse.">
+    <meta property="og:url" content="https://seidoweb.de/">
+    <meta property="og:image" content="https://seidoweb.de/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Robin Seido: Ihre eigene Webseite und professionelle E-Mail-Adresse">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <!-- Lokale Schrift und lokal gebautes CSS (keine externen Server) -->
+    <link rel="preload" href="inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Strukturierte Daten. HINWEIS: Sobald Du eine Geschäftsanschrift veröffentlichst, kann hier ein "address"-Block ergänzt werden. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://seidoweb.de/#website",
+          "url": "https://seidoweb.de/",
+          "name": "Robin Seido – Webseiten & E-Mail-Adressen",
+          "inLanguage": "de-DE"
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://seidoweb.de/#business",
+          "name": "Robin Seido – Webseiten & E-Mail-Adressen",
+          "url": "https://seidoweb.de/",
+          "image": "https://seidoweb.de/og-image.png",
+          "description": "Eigene Webseite, eigene Domain und professionelle E-Mail-Adresse, einfach erklärt und komplett eingerichtet.",
+          "email": "Kontakt@Seidoweb.de",
+          "telephone": "+4915904794051",
+          "areaServed": { "@type": "Country", "name": "Deutschland" },
+          "knowsLanguage": ["de", "en"],
+          "founder": { "@type": "Person", "name": "Robin Seido" }
         }
+      ]
+    }
     </script>
-
-    <style>
-        body {
-            background-color: #FAF7F2;
-            color: #24201C;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            -webkit-text-size-adjust: 100%;
-            text-size-adjust: 100%;
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-            padding-left: env(safe-area-inset-left, 0px);
-            padding-right: env(safe-area-inset-right, 0px);
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-        }
-        html { scroll-behavior: smooth; }
-        #kontakt { scroll-margin-top: 12px; }
-
-        /* Mindestgroesse fuer Touch-Ziele (Daumen) */
-        a, button { touch-action: manipulation; }
-        header a:last-child,
-        button[onclick^="copyText"] { min-height: 44px; }
-
-        /* iOS zoomt bei Eingabefeldern unter 16px automatisch rein */
-        input[type="text"] { font-size: 17px !important; }
-
-        /* Auf Touch-Geraeten kein haengender Hover-Zustand, dafuer klares Tipp-Feedback */
-        @media (hover: none) {
-            a:active, button:active { opacity: 0.8; transform: scale(0.98); }
-        }
-
-        /* Lange Adressen und Mailadressen sauber umbrechen */
-        #previewDomain, #previewEmail { overflow-wrap: anywhere; }
-
-        /* Eingabefeld: deutlich als Schreibfeld erkennbar */
-        .domain-field {
-            border: 2px solid #3D6B52;
-            box-shadow: 0 2px 0 rgba(61,107,82,0.12);
-        }
-        .domain-field:focus-within {
-            border-color: #315742;
-            box-shadow: 0 0 0 4px rgba(61,107,82,0.18);
-        }
-        @keyframes fieldPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(61,107,82,0.35); }
-            50%      { box-shadow: 0 0 0 7px rgba(61,107,82,0); }
-        }
-        .domain-field.pulse { animation: fieldPulse 2.2s ease-in-out infinite; }
-        .fake-caret {
-            width: 2px; height: 26px; background: #3D6B52; border-radius: 1px;
-            margin-right: -8px; flex-shrink: 0;
-            animation: caretBlink 1s steps(1) infinite;
-        }
-        .domain-field.active .fake-caret { display: none; }
-        @keyframes caretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-        @keyframes tapBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-        .tap-hint { animation: tapBounce 1.6s ease-in-out infinite; }
-        .tap-hint.done { animation: none; opacity: 0.55; }
-        #resultCards > div { transition: opacity .25s ease; }
-        #resultCards.result-idle > div { opacity: 0.5; }
-        @media (prefers-reduced-motion: reduce) { .domain-field.pulse, .tap-hint, .fake-caret { animation: none; } }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            * { transition: none !important; }
-        }
-    </style>
 </head>
 <body class="bg-cream text-ink font-sans antialiased">
+    <a href="#inhalt" class="skip-link">Zum Inhalt springen</a>
 
     <!-- Zentrierter Hauptcontainer -->
     <div class="max-w-[840px] mx-auto px-5 sm:px-8">
 
         <!-- 1. Dezente Kopfzeile -->
         <header class="py-7 sm:py-9 flex items-center justify-between gap-4 border-b border-warmborder">
-            <a href="#" class="text-[15px] sm:text-[16px] font-semibold tracking-tight text-ink">
+            <a href="./" class="text-[15px] sm:text-[16px] font-semibold tracking-tight text-ink">
                 Robin Seido <span class="hidden sm:inline font-normal text-muted">— Webseiten &amp; E-Mail-Adressen</span>
             </a>
             <a href="#kontakt"
@@ -121,7 +79,7 @@
             </a>
         </header>
 
-        <main>
+        <main id="inhalt" tabindex="-1" class="focus:outline-none">
             <!-- 2. Einladender Einstieg (Hero) -->
             <section class="py-14 sm:py-20 border-b border-warmborder">
                 <div class="inline-block px-3.5 py-1.5 rounded-full bg-sagesoft text-sage text-[13px] font-medium mb-6">
@@ -141,7 +99,7 @@
                     <a href="https://wa.me/4915904794051?text=Hallo%20Robin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20eigene%20Webseite%20und%20E-Mail-Adresse%20und%20w%C3%BCrde%20mich%20%C3%BCber%20eine%20kurze%20Beratung%20freuen."
                        target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center justify-center px-6 py-4 min-h-[54px] rounded-2xl bg-sage text-white text-[15px] font-medium hover:bg-sagehover transition-colors">
-                        Per WhatsApp schreiben
+                        Per WhatsApp schreiben<span class="sr-only"> (öffnet WhatsApp in neuem Tab)</span>
                     </a>
 
                     <!-- Sekundär-Button: E-Mail -->
@@ -190,10 +148,10 @@
                                id="businessNameInput"
                                placeholder="Ihren Namen eintippen"
                                autocomplete="off" autocapitalize="words" enterkeyhint="done" spellcheck="false"
-                               class="flex-1 min-w-0 py-4 bg-transparent text-ink placeholder:text-muted/70 focus:outline-none">
+                               class="flex-1 min-w-0 py-4 bg-transparent text-ink focus:outline-none">
                     </label>
                     <p class="mt-2.5 text-[14px] leading-[1.5] text-muted">
-                        Tippen Sie auf das weiße Feld. Es öffnet sich die Tastatur, und Ihr Ergebnis erscheint sofort darunter.
+                        Tippen Sie auf das weiße Feld. Es öffnet sich die Tastatur, und Ihr Ergebnis erscheint sofort darunter. Ihre Eingabe bleibt auf Ihrem Gerät und wird nirgends gespeichert.
                     </p>
 
                     <div class="mt-7 flex items-center gap-3">
@@ -201,7 +159,7 @@
                         <span class="text-[16px] sm:text-[17px] font-semibold text-ink">So sieht Ihr Ergebnis aus:</span>
                     </div>
 
-                    <div id="resultCards" class="result-idle mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div id="resultCards" role="group" aria-live="polite" aria-label="Ihr persönliches Beispiel" class="result-idle mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div class="bg-white border border-warmborder rounded-xl p-4 sm:p-5">
                             <span class="block text-[12px] font-medium text-muted mb-1">Ihre eigene Webseite</span>
                             <span id="previewDomain" class="text-[16px] font-semibold text-sage break-all">www.ihr-name.de</span>
@@ -297,7 +255,7 @@
                     Weitere Beispiele aus der Praxis
                 </h2>
                 <p class="mt-3 text-[16px] sm:text-[17px] leading-[1.65] text-muted max-w-[680px]">
-                    So sieht der Unterschied im Alltag aus – egal, ob Sie einen Handwerksbetrieb führen, eine Praxis haben oder selbstständig arbeiten:
+                    So sieht der Unterschied im Alltag aus – egal, ob Sie einen Handwerksbetrieb führen, eine Praxis haben oder selbstständig arbeiten. Alle Namen und Adressen auf dieser Seite sind frei erfundene Beispiele:
                 </p>
 
                 <!-- 4 Praxis-Beispiele als Vorher/Nachher-Karten -->
@@ -414,7 +372,7 @@
                         <a href="https://wa.me/4915904794051?text=Hallo%20Robin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20eigene%20Webseite%20und%20E-Mail-Adresse."
                            target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center justify-center px-6 py-4 min-h-[54px] rounded-2xl bg-sage text-white text-[15px] font-medium hover:bg-sagehover transition-colors">
-                            WhatsApp an Robin schreiben
+                            WhatsApp an Robin schreiben<span class="sr-only"> (öffnet WhatsApp in neuem Tab)</span>
                         </a>
                         <a href="mailto:Kontakt@Seidoweb.de?subject=Anfrage%20Webseite%20%26%20E-Mail"
                            class="inline-flex items-center justify-center px-6 py-4 min-h-[54px] rounded-2xl bg-white text-ink border border-warmborder text-[15px] font-medium hover:border-ink/40 transition-colors">
@@ -437,10 +395,10 @@
                                 <a href="https://wa.me/4915904794051?text=Hallo%20Robin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20eigene%20Webseite%20und%20E-Mail-Adresse."
                                    target="_blank" rel="noopener noreferrer"
                                    class="text-[15px] sm:text-[16px] whitespace-nowrap font-medium text-ink hover:text-sage transition-colors">
-                                    +49 1590 4794051
+                                    +49 1590 4794051<span class="sr-only"> (öffnet WhatsApp in neuem Tab)</span>
                                 </a>
-                                <button type="button" onclick="copyText('+49 1590 4794051', this)"
-                                        class="text-[13px] font-medium text-muted hover:text-ink bg-cream border border-warmborder rounded-lg px-2.5 py-1 transition-colors">
+                                <button type="button" data-copy="+49 1590 4794051" aria-label="Telefonnummer kopieren"
+                                        class="copy-btn text-[13px] font-medium text-muted hover:text-ink bg-cream border border-warmborder rounded-lg px-2.5 py-1 transition-colors">
                                     Kopieren
                                 </button>
                             </div>
@@ -454,8 +412,8 @@
                                    class="text-[15px] sm:text-[16px] whitespace-nowrap font-medium text-ink hover:text-sage transition-colors">
                                     Kontakt@Seidoweb.de
                                 </a>
-                                <button type="button" onclick="copyText('Kontakt@Seidoweb.de', this)"
-                                        class="text-[13px] font-medium text-muted hover:text-ink bg-cream border border-warmborder rounded-lg px-2.5 py-1 transition-colors">
+                                <button type="button" data-copy="Kontakt@Seidoweb.de" aria-label="E-Mail-Adresse kopieren"
+                                        class="copy-btn text-[13px] font-medium text-muted hover:text-ink bg-cream border border-warmborder rounded-lg px-2.5 py-1 transition-colors">
                                     Kopieren
                                 </button>
                             </div>
@@ -467,95 +425,19 @@
 
     </div>
 
-    <script>
-        // Live-Vorschau für den eigenen Namen / Betriebsnamen
-        const nameInput = document.getElementById('businessNameInput');
-        const previewDomain = document.getElementById('previewDomain');
-        const previewEmail = document.getElementById('previewEmail');
+    <footer class="border-t border-warmborder">
+        <div class="max-w-[840px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-[14px] text-muted">&copy; 2026 Robin Seido</p>
+            <nav aria-label="Rechtliches" class="flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
+                <a href="impressum.html" class="inline-flex items-center min-h-[44px] text-ink underline underline-offset-4 hover:text-sage">Impressum</a>
+                <a href="datenschutz.html" class="inline-flex items-center min-h-[44px] text-ink underline underline-offset-4 hover:text-sage">Datenschutz</a>
+                <a href="barrierefreiheit.html" class="inline-flex items-center min-h-[44px] text-ink underline underline-offset-4 hover:text-sage">Barrierefreiheit</a>
+            </nav>
+        </div>
+    </footer>
 
-        function slugifyGerman(text) {
-            return text
-                .toLowerCase()
-                .trim()
-                .replace(/ä/g, 'ae')
-                .replace(/ö/g, 'oe')
-                .replace(/ü/g, 'ue')
-                .replace(/ß/g, 'ss')
-                .replace(/[^a-z0-9\s-]/g, '')
-                .replace(/\s+/g, '-')
-                .replace(/-+/g, '-')
-                .replace(/^-|-$/g, '');
-        }
+    <p id="statusMsg" class="sr-only" role="status" aria-live="polite"></p>
 
-        const fieldWrap = document.getElementById('fieldWrap');
-        const resultCards = document.getElementById('resultCards');
-        const tapHint = document.querySelector('.tap-hint');
-
-        function updatePreview() {
-            const slug = slugifyGerman(nameInput.value);
-            if (slug.length > 0) {
-                previewDomain.textContent = 'www.' + slug + '.de';
-                previewEmail.textContent = 'info@' + slug + '.de';
-                resultCards.classList.remove('result-idle');
-            } else {
-                previewDomain.textContent = 'www.ihr-name.de';
-                previewEmail.textContent = 'info@ihr-name.de';
-                resultCards.classList.add('result-idle');
-            }
-        }
-
-        function setActive() {
-            const active = document.activeElement === nameInput || nameInput.value.length > 0;
-            fieldWrap.classList.toggle('active', active);
-        }
-
-        if (nameInput) {
-            nameInput.addEventListener('focus', function () {
-                fieldWrap.classList.remove('pulse');
-                if (tapHint) tapHint.classList.add('done');
-                setActive();
-            });
-            nameInput.addEventListener('blur', setActive);
-            nameInput.addEventListener('input', function () {
-                fieldWrap.classList.remove('pulse');
-                if (tapHint) tapHint.classList.add('done');
-                updatePreview();
-                setActive();
-            });
-        }
-
-        // Dezente Kopierfunktion ohne Popups (Clipboard API mit iOS-Fallback)
-        function copyText(text, button) {
-            function done() {
-                button.textContent = 'Kopiert ✓';
-                button.classList.add('text-sage', 'border-sage');
-                setTimeout(() => {
-                    button.textContent = 'Kopieren';
-                    button.classList.remove('text-sage', 'border-sage');
-                }, 2000);
-            }
-            function fallback() {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.top = '0';
-                ta.style.left = '0';
-                ta.style.fontSize = '16px';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
-                ta.setSelectionRange(0, text.length);
-                try { if (document.execCommand('copy')) done(); } catch (e) {}
-                document.body.removeChild(ta);
-            }
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).then(done).catch(fallback);
-            } else {
-                fallback();
-            }
-        }
-    </script>
+    <script src="app.js" defer></script>
 </body>
 </html>
